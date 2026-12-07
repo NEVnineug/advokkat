@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """Static site generator for the redesigned advokkat.com.ua (Ukrainian version).
 
-    python3 src/build.py            -> builds ./dist
+    python3 src/build.py            -> builds ./docs
 
 Inputs:  content/source.json (clean HTML extracted from the original site),
          content/media.json  (optimized images in src/assets/media),
          src/data.py         (structure, contacts, taxonomy).
-All internal links are written relative, so dist/ works at any base path.
+All internal links are written relative, so docs/ works at any base path.
 """
 import hashlib, html, json, math, os, re, shutil, sys
 from datetime import date
@@ -18,7 +18,7 @@ from icons import ic
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
-DIST = os.path.join(ROOT, 'dist')
+DIST = os.path.join(ROOT, 'docs')  # docs/ so GitHub Pages can serve it straight from the branch
 R = '{{R}}'  # root token, replaced by a relative prefix per page
 
 SOURCE = json.load(open(os.path.join(ROOT, 'content/source.json'), encoding='utf-8'))
@@ -669,6 +669,7 @@ def layout(page, body):
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+{page.get("head_extra", "")}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -689,7 +690,6 @@ def layout(page, body):
 <link rel="manifest" href="{R}site.webmanifest">
 <link rel="preload" href="{R}assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{R}assets/fonts/cormorant-garamond-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-{page.get("head_extra", "")}
 <link rel="stylesheet" href="{asset("css/main.css")}">
 <script>window.SITE_CONFIG={cfg};</script>
 <script src="{asset("js/main.js")}" defer></script>
@@ -731,6 +731,7 @@ if __name__ == '__main__':
     if os.path.exists(DIST): shutil.rmtree(DIST)
     os.makedirs(DIST)
     shutil.copytree(os.path.join(SRC, 'assets'), os.path.join(DIST, 'assets'))
+    open(os.path.join(DIST, '.nojekyll'), 'w').close()  # GitHub Pages: serve files as-is
     build_all(sys.modules[__name__])
     for f in ('send.php', 'robots.txt', 'site.webmanifest', '.htaccess'):
         fp = os.path.join(SRC, 'static', f)

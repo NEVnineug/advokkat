@@ -660,9 +660,17 @@ def build_all(B):
         emit(page, body, 'Службові')
 
     def render_404():
-        base = os.environ.get('BASE_PATH') or urlparse(D.SITE_URL).path
+        # 404.html is served for any missing URL, so relative links need a <base>.
+        # BASE_PATH pins it; otherwise it is detected at runtime (/uk/ on the main
+        # site, /<repo>/ on GitHub Pages, / elsewhere).
+        base = os.environ.get('BASE_PATH')
+        site_base = urlparse(D.SITE_URL).path
+        head = f'<base href="{base}">' if base else ("<script>(function(){var p=location.pathname,b='/';"
+            f"if(p.indexOf('{site_base}')===0)b='{site_base}';"
+            "else if(/\\.github\\.io$/.test(location.hostname)){var s=p.split('/')[1];if(s)b='/'+s+'/';}"
+            "var e=document.createElement('base');e.href=b;document.head.appendChild(e);})();</script>")
         page = dict(path='404.html', kind='404', h1='Сторінку не знайдено', crumbs=None, noindex=True, meta_title='Сторінку не знайдено — адвокат Ірина Одинцова', meta_desc='Сторінку не знайдено.',
-                    head_extra=f'<base href="{base}">')
+                    head_extra=head)
         body = f'''<section class="not-found"><div class="container container--narrow"><p class="not-found__code">404</p><h1 class="h2">Сторінку не знайдено</h1>
 <p class="lead" style="margin:18px auto 0">Можливо, адреса змінилася після оновлення сайту. Скористайтеся меню або перейдіть до основних розділів.</p>
 <div class="btn-row" style="justify-content:center;margin-top:32px"><a class="btn" href="{R}">На головну</a><a class="btn btn--ghost" href="{R}poslugi-advokata/">Послуги</a><a class="btn btn--ghost" href="{R}kontakty/">Контакти</a></div></div></section>'''
