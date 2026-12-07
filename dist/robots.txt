@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /storinka-podyaki/
+
+Sitemap: https://advokkat.com.ua/uk/sitemap.xml
