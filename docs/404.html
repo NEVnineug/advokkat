@@ -51,9 +51,83 @@
   </div>
 </header>
 <main id="main">
-<section class="not-found"><div class="container container--narrow"><p class="not-found__code">404</p><h1 class="h2">Сторінку не знайдено</h1>
-<p class="lead" style="margin:18px auto 0">Можливо, адреса змінилася після оновлення сайту. Скористайтеся меню або перейдіть до основних розділів.</p>
-<div class="btn-row" style="justify-content:center;margin-top:32px"><a class="btn" href="">На головну</a><a class="btn btn--ghost" href="poslugi-advokata/">Послуги</a><a class="btn btn--ghost" href="kontakty/">Контакти</a></div></div></section>
+<style>
+.ad404 { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding-block: clamp(40px, 5vw, 80px) clamp(64px, 8vw, 120px); background: radial-gradient(60% 50% at 50% 26%, var(--c-white) 0%, transparent 72%); }
+.ad404__in { display: grid; justify-items: center; gap: 18px; }
+.ad404__stage { width: min(560px, 100%); margin-bottom: 4px; }
+.ad404__stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ad404__folder { transform-box: view-box; transform-origin: 280px 300px; animation: ad404Thud 1.8s .2s var(--ease) both; }
+.ad404__seal { transform-box: view-box; transform-origin: 388px 214px; animation: ad404Stamp 1.8s .2s var(--ease) both; }
+.ad404__pen { animation: ad404Pen 5s ease-in-out infinite; }
+.ad404 h1 em { font-style: italic; font-weight: 500; color: var(--c-primary); }
+.ad404 .lead { margin-inline: auto; }
+.ad404__cta { justify-content: center; margin-top: 8px; }
+.ad404__label { margin-top: 26px; }
+.ad404__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 780px; }
+.ad404__chips .chip { text-decoration: none; background: var(--c-white); }
+.ad404__call { display: flex; align-items: center; gap: 16px; margin-top: 26px; padding: 16px 22px 16px 16px; text-align: left; text-decoration: none; background: var(--c-white); border: 1px solid var(--c-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-1); transition: box-shadow .25s var(--ease), transform .25s var(--ease); }
+.ad404__call:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+.ad404__call-ic { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--c-primary-tint); color: var(--c-primary); }
+.ad404__call-ic svg { width: 22px; height: 22px; }
+.ad404__call strong { display: block; font-size: 1.2rem; letter-spacing: .01em; }
+.ad404__call small { display: block; color: var(--c-ink-2); font-size: var(--fs-sm); }
+@keyframes ad404Stamp { 0%, 30% { opacity: 0; transform: translateY(-40px) scale(1.5) rotate(-4deg); } 44% { opacity: 1; transform: translateY(0) scale(.96) rotate(-14deg); } 52%, 100% { opacity: 1; transform: translateY(0) scale(1) rotate(-12deg); } }
+@keyframes ad404Thud { 0%, 42% { transform: none; } 46% { transform: translateY(2px) scaleY(.995); } 54%, 100% { transform: none; } }
+@keyframes ad404Pen { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-3px, -4px); } }
+@media (max-width: 560px) { .ad404__cta .btn { flex: 1 1 100%; } .ad404__call { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .ad404 * { animation: none !important; transition: none !important; } .ad404__seal { transform: rotate(-12deg); opacity: 1; } }
+</style>
+<section class="ad404" aria-labelledby="ad404-title"><div class="container ad404__in">
+<div class="ad404__stage"><svg viewBox="0 0 560 340" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="ad404Ring" d="M388 214m-47 0a47 47 0 1 1 94 0a47 47 0 1 1 -94 0"/>
+    <filter id="ad404Ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25"/><feComposite in="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <ellipse cx="280" cy="320" rx="220" ry="10" fill="#1B181C" opacity=".07"/>
+  <g class="ad404__folder">
+    <g transform="rotate(-3 280 180)">
+      <path d="M118 44h110l14 14h196a6 6 0 0 1 6 6v246a6 6 0 0 1-6 6H118a6 6 0 0 1-6-6V50a6 6 0 0 1 6-6z" fill="#D9C7A3"/>
+      <rect x="120" y="60" width="322" height="250" rx="4" fill="#fff" stroke="#E5DFD5"/>
+      <rect x="128" y="54" width="322" height="262" rx="5" fill="#EADCBF" stroke="#C9B48C"/>
+      <path d="M146 72h286" stroke="#B0063A" stroke-opacity=".55" stroke-width="1.5"/>
+      <text x="289" y="108" text-anchor="middle" style="font-family:var(--f-serif);font-weight:600;font-size:34px;letter-spacing:.06em;fill:#1B181C">СПРАВА № 404</text>
+      <text x="289" y="130" text-anchor="middle" style="font-family:var(--f-sans);font-weight:700;font-size:10px;letter-spacing:.24em;fill:#7A5F10">АДВОКАТ ІРИНА ОДИНЦОВА · ДНІПРО</text>
+      <g style="font-family:var(--f-sans);font-size:12px;fill:#5C5862">
+        <text x="150" y="172">Предмет:</text><text x="150" y="204">Адреса:</text><text x="150" y="236">Розпочато:</text><text x="150" y="268">Статус:</text>
+      </g>
+      <path d="M216 174h200M210 206h206M228 238h188M206 270h80" stroke="#C9B48C" stroke-width="1" stroke-dasharray="2 3"/>
+      <g style="font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:17px;fill:#355560">
+        <text x="222" y="170">сторінка сайту</text><text x="216" y="202">невідома</text><text x="234" y="234">щойно</text>
+      </g>
+      <path d="M128 150h-10M128 240h-10" stroke="#355560" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g class="ad404__seal">
+    <g filter="url(#ad404Ink)" fill="none" stroke="#B0063A">
+      <circle cx="388" cy="214" r="60" stroke-width="3.5"/>
+      <circle cx="388" cy="214" r="36" stroke-width="1.5"/>
+      <text style="font-family:var(--f-sans);font-weight:800;font-size:10.5px;letter-spacing:.18em;fill:#B0063A;stroke:none"><textPath href="#ad404Ring" startOffset="0" textLength="290">СТОРІНКУ НЕ ЗНАЙДЕНО · ПОМИЛКА 404 ·</textPath></text>
+      <text x="388" y="226" text-anchor="middle" style="font-family:var(--f-serif);font-weight:600;font-size:34px;fill:#B0063A;stroke:none">404</text>
+    </g>
+  </g>
+  <g class="ad404__pen">
+    <g transform="translate(150 318) rotate(-9)">
+      <rect x="0" y="-6" width="118" height="12" rx="6" fill="#1B181C"/>
+      <rect x="76" y="-6.5" width="8" height="13" fill="#D2B83A"/>
+      <rect x="18" y="-8" width="40" height="3" rx="1.5" fill="#D2B83A"/>
+      <path d="M118-5l26 5-26 5z" fill="#D2B83A"/><path d="M126 0h16" stroke="#7A5F10" stroke-width="1"/>
+    </g>
+  </g>
+  <g fill="#D2B83A" opacity=".55"><circle cx="70" cy="80" r="2"/><circle cx="492" cy="54" r="1.6"/><circle cx="512" cy="132" r="1.3"/><circle cx="58" cy="176" r="1.3"/></g>
+</svg></div>
+<span class="eyebrow">Помилка 404</span>
+<h1 class="h1" id="ad404-title">Справу <em>№ 404</em> не знайдено</h1>
+<p class="lead">За цією адресою документа немає — можливо, сторінку перенесли під час оновлення сайту або в посиланні є помилка. Оберіть потрібний розділ або зателефонуйте: підкажемо, з чого почати.</p>
+<div class="btn-row ad404__cta"><a class="btn" href="">На головну<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="konsultatsiyi/">Записатися на консультацію</a></div>
+<span class="eyebrow ad404__label">Розділи сайту</span>
+<nav class="ad404__chips" aria-label="Розділи сайту"><a class="chip" href="poslugi-advokata/advokat-po-simejnih-spravah/">Сімейний адвокат</a><a class="chip" href="mizhnarodne-pravo/">Міжнародне право</a><a class="chip" href="kriminalnij-advokat/">Кримінальний адвокат</a><a class="chip" href="tsivilnij-advokat/">Цивільні справи</a><a class="chip" href="advokat-po-spadkovim-spravam/">Спадкові справи</a><a class="chip" href="gospodarski-spori/">Господарські спори</a><a class="chip" href="nashi-tsini/">Ціни</a><a class="chip" href="novini/">Статті</a><a class="chip" href="karta-sajtu/">Карта сайту</a></nav>
+<a class="ad404__call" href="tel:+380962340590"><span class="ad404__call-ic"><svg class="i i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3.2l1.6 4.2-2.1 1.3a11 11 0 0 0 6.8 6.8l1.3-2.1L20 15.8V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg></span><span><strong>096 234 05 90</strong><small>Консультація адвоката · Пн–Пт, 10:00–19:00</small></span></a>
+</div></section>
 </main>
 <footer class="site-footer night">
   <div class="container footer__top">
